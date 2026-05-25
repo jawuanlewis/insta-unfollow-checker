@@ -31,7 +31,7 @@ def main(data_dir: Path, threshold: int | None, output_dir: Path | None) -> None
         followers = parse_followers(data_dir)
         following = parse_following(data_dir)
     except FileNotFoundError as e:
-        raise click.ClickException(str(e))
+        raise click.ClickException(str(e)) from e
 
     click.echo(f"Parsed {len(followers)} followers and {len(following)} following.")
 
