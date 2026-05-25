@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insta-unfollow-checker"
+version = "1.0.0"
+description = "Analyze Instagram data exports to find accounts that don't follow you back"
+requires-python = ">=3.10"
+dependencies = ["click>=8.1"]
+
+[project.scripts]
+insta-unfollow-checker = "insta_unfollow_checker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
