@@ -17,20 +17,29 @@ def _write_json(path: Path, data: object) -> None:
 
 
 def test_parse_followers_single_file(data_dir: Path) -> None:
-    _write_json(data_dir / "followers_1.json", [
-        {"string_list_data": [{"value": "alice"}, {"value": "bob"}]},
-    ])
+    _write_json(
+        data_dir / "followers_1.json",
+        [
+            {"string_list_data": [{"value": "alice"}, {"value": "bob"}]},
+        ],
+    )
     result = parse_followers(data_dir)
     assert [a.username for a in result] == ["alice", "bob"]
 
 
 def test_parse_followers_split_files(data_dir: Path) -> None:
-    _write_json(data_dir / "followers_1.json", [
-        {"string_list_data": [{"value": "alice"}]},
-    ])
-    _write_json(data_dir / "followers_2.json", [
-        {"string_list_data": [{"value": "bob"}]},
-    ])
+    _write_json(
+        data_dir / "followers_1.json",
+        [
+            {"string_list_data": [{"value": "alice"}]},
+        ],
+    )
+    _write_json(
+        data_dir / "followers_2.json",
+        [
+            {"string_list_data": [{"value": "bob"}]},
+        ],
+    )
     result = parse_followers(data_dir)
     assert [a.username for a in result] == ["alice", "bob"]
 
@@ -41,19 +50,25 @@ def test_parse_followers_missing_raises(data_dir: Path) -> None:
 
 
 def test_parse_following_list_format(data_dir: Path) -> None:
-    _write_json(data_dir / "following.json", [
-        {"string_list_data": [{"value": "charlie"}]},
-    ])
+    _write_json(
+        data_dir / "following.json",
+        [
+            {"string_list_data": [{"value": "charlie"}]},
+        ],
+    )
     result = parse_following(data_dir)
     assert [a.username for a in result] == ["charlie"]
 
 
 def test_parse_following_dict_format(data_dir: Path) -> None:
-    _write_json(data_dir / "following.json", {
-        "relationships_following": [
-            {"string_list_data": [{"value": "dave"}]},
-        ],
-    })
+    _write_json(
+        data_dir / "following.json",
+        {
+            "relationships_following": [
+                {"string_list_data": [{"value": "dave"}]},
+            ],
+        },
+    )
     result = parse_following(data_dir)
     assert [a.username for a in result] == ["dave"]
 
