@@ -1,7 +1,18 @@
+# Build / packaging
 __pycache__/
 *.egg-info/
-.venv/
-.pytest_cache/
 dist/
 build/
+
+# Virtual environment
+.venv/
+
+# Test / IDE
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Project output & data
 results.json
+followers_and_following/
