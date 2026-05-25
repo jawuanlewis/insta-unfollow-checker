@@ -12,10 +12,15 @@ def _load_json_file(path: Path) -> list[dict]:
 def _extract_usernames(data: list[dict]) -> list[InstagramAccount]:
     accounts: list[InstagramAccount] = []
     for entry in data:
+        username = None
         for item in entry.get("string_list_data", []):
-            value = item.get("value")
-            if value:
-                accounts.append(InstagramAccount(username=value))
+            username = item.get("value")
+            if username:
+                break
+        if not username:
+            username = entry.get("title")
+        if username:
+            accounts.append(InstagramAccount(username=username))
     return accounts
 
 
