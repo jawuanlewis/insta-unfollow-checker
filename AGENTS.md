@@ -25,3 +25,7 @@ Local Python CLI tool that parses Instagram data exports to find accounts you fo
 - Accounts with `follower_count=None` pass through threshold filtering (not excluded)
 - Comparison is case-insensitive on usernames
 - Results are sorted alphabetically
+
+## Gotchas
+
+- On macOS, `python`/`python3` may resolve to the system Python 3.9 (pip 21), which can't do `pip install -e .` from a pyproject-only project. Create the venv with 3.10+ explicitly (e.g. `python3.12 -m venv .venv`) and upgrade pip.
